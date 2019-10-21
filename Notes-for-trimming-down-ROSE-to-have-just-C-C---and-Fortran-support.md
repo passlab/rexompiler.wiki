@@ -14,5 +14,15 @@ ROSE supports several programming languages, such as PHP, Python, Java, X10, bin
 	* [rose-configure.out](rose-building-logs/rose-configure.out) This is the terminal output of configure script
 	* [rose-make.out](rose-building-logs/rose-make.out) make terminal output
 
+1. After inspecting the two make output, we found out that at least the following binary analysis are also needed to link with others to create librose.so. (like this: `diff -u 'cat rose-make.out | grep CXXLD' 'cat rose-make.out | grep CXXLD'`)
+
++  CXXLD    libroseDisassemblers.la
++  CXXLD    libroseBinaryFormats.la
++  CXXLD    libroseBinaryLoader.la
++  CXXLD    libPartitioner.la
++  CXXLD    libDLX-Core.la
++  CXXLD    libbinaryMidend.la
+
+So those lib needs to put back to the build systems in order to generate the correct librose.so.
 
 	
