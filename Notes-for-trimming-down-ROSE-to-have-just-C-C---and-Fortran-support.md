@@ -20,9 +20,8 @@ ROSE supports several programming languages, such as PHP, Python, Java, X10, bin
 	* CXXLD    libroseBinaryFormats.la
 	* CXXLD    libroseBinaryLoader.la
 	* CXXLD    libPartitioner.la
-	* CXXLD    libDLX-Core.la
 	* CXXLD    libbinaryMidend.la
 
-So those lib needs to put back to the build systems in order to generate the correct librose.so.
+So those lib needs to put back to the build systems in order to generate the correct librose.so. At this stage, we want our pruning pass ROSE test and then we will move on to the next step of removing the dependencies of those binary analysis lib. Removing those lib will most likely involve code changes to at least `ROSETTA/Grammar/Node.code#L1-L200` that has lots of code for SgAsm*. 
 
 	
