@@ -1,0 +1,150 @@
+Run configure with --verbose to see more output
+[1mConfiguring [1mROSE[m, version [1m0.9.6a (7b19e7dd4faa352d1e17aac74f3159bb8882c71c)[m[m
+[1mChecking Java[m
+[1mChecking GNU Fortran[m
+[1mChecking X10[m
+[1mChecking analyzable languages[m
+[X10 support] disabling X10 language support, which requires Java, because you specified --with-x10='no'
+cp: cannot stat '../rose-full/config/preinclude-cuda.h': No such file or directory
+tar (child): ../rose-full/cuda-headers.tgz: Cannot open: No such file or directory
+tar (child): Error is not recoverable: exiting now
+tar: Child returned status 2
+tar: Error is not recoverable: exiting now
+[1m[m
+[1mChecking message passing interface (MPI)[m
+configure: WARNING: C MPI compiler not found
+configure: WARNING: CXX MPI compiler not found
+configure: WARNING: F77 MPI compiler not found
+configure: WARNING: F MPI compiler not found
+[1mChecking GnuCOBOL parse-tree library[m
+[1mChecking modified GNU Octave parser[m
+ROBB: want_edg_source=maybe
+[1mChecking Python[m
+[1mChecking Boost[m
+[1mChecking Bison[m
+[1mChecking ROSE backend[m
+configure: WARNING: the backend X10 compiler is set to "x10c" but the X10 frontend has not been enabled; see --help for --enable-frontend-x10
+../rose-full/configure: line 25032:  /usr/lib/gcc/x86_64-linux-gnu/7/:/usr/lib/gcc/x86_64-linux-gnu/7/../../../../x86_64-linux-gnu/lib/x86_64-linux-gnu/7/:/usr/lib/gcc/x86_64-linux-gnu/7/../../../../x86_64-linux-gnu/lib/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/7/../../../../x86_64-linux-gnu/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/7/../../../x86_64-linux-gnu/7/:/usr/lib/gcc/x86_64-linux-gnu/7/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/7/../../../../lib/:/lib/x86_64-linux-gnu/7/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/7/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/7/../../../../x86_64-linux-gnu/lib/:/usr/lib/gcc/x86_64-linux-gnu/7/../../../:/lib/:/usr/lib/: No such file or directory
+../rose-full/configure: line 25073: : command not found
+../rose-full/configure: line 25080: : command not found
+[1mChecking frontend compiler[m
+[1mChecking backend compiler[m
+[1mChecking backend C/C++ compiler specific references[m
+[1mChecking Valgrind[m
+[1mChecking ATERM library[m
+[1mChecking STRATEGO library[m
+[1mOMPPARSER Library[m
+include
+lib
+[1mChecking LLVM[m
+configure: WARNING: cannot find "swig" program; you should look at http://www.swig.org
+[1mChecking Doxygen[m
+[1mChecking system capabilities[m
+[1mChecking binary analysis[m
+/tmp/rose_support_i386_27440.c:1:5: warning: function declaration isn't a prototype [-Wstrict-prototypes]
+ int main() {return 0;}
+     ^~~~
+/tmp/rose_support_i386_27440.c:1:5: warning: function declaration isn't a prototype [-Wstrict-prototypes]
+ int main() {return 0;}
+     ^~~~
+[1mConfiguration summary:[m
+  Compilers for ROSE source code
+    C++ compiler                     g++
+    C++ vendor                       gnu
+    C++ version                      unknown
+    Bison version                    3.0.4
+  Languages supported for analysis
+    Binaries                         no
+    C                                yes
+    C++                              yes
+    Cuda                             yes
+    Fortran                          yes
+    Java                             no
+    OpenCL                           yes
+    PHP                              no
+    Python                           no
+    X10                              no
+  Boost library
+    location                         /usr
+    version constant                 106501
+    asio library                     none
+    chrono library                   -lboost_chrono
+    date/time library                -lboost_date_time
+    filesystem library               -lboost_filesystem
+    iostreams library                -lboost_iostreams
+    program options library          -lboost_program_options
+    python library                   none
+    random library                   -lboost_random
+    regex library                    -lboost_regex
+    serialization library            -lboost_serialization
+    signals library                  none
+    system library                   -lboost_system
+    test exec monitor library        none
+    thread library                   -lboost_thread
+    unit test framework library      none
+    wave library                     -lboost_wave
+    wserialization library           none
+  C/C++ analysis support
+    frontend C++ parser              EDG-5.0
+    compiling EDG from source        yes
+    generating EDG binary tarball    yes
+    backend C++ compiler             g++
+    C++ vendor                       gnu
+    C++ version                      7.4.0
+    backend C compiler               gcc
+  Fortran analysis support
+    fortran compiler                 gfortran
+  Doxygen documentation generator
+    executable                       doxygen
+    version                          1.8.13
+    indexer                          /usr/bin/doxyindexer
+    stubs for undocumented entities  NO
+    document private entities        NO
+    document static entities         NO
+    document internal entities       NO
+    hide undocumented members        NO
+    hide undocumented classes        NO
+    hide friend compounds            YES
+[1mChecking blacklisted configurations[m
+[1mGenerating files[m
+Makefile:3200: warning: overriding recipe for target 'librose_lcov_web_pages'
+Makefile:3126: warning: ignoring old recipe for target 'librose_lcov_web_pages'
+Makefile:3200: warning: overriding recipe for target 'librose_lcov_web_pages'
+Makefile:3126: warning: ignoring old recipe for target 'librose_lcov_web_pages'
+(CDPATH="${ZSH_VERSION+.}:" && cd ../rose-full && /bin/bash /home/yyan7/compiler/rose-full/config/missing autoheader)
+configure.ac:115: warning: AC_REQUIRE: `_LT_COMPILER_PIC' was expanded before it was required
+configure.ac:115: http://www.gnu.org/software/autoconf/manual/autoconf.html#Expanded-Before-Required
+config/ltdl.m4:800: LT_FUNC_DLSYM_USCORE is expanded from...
+config/ltdl.m4:367: _LTDL_SETUP is expanded from...
+config/ltdl.m4:226: LTDL_INIT is expanded from...
+config/ltdl.m4:352: AC_LIB_LTDL is expanded from...
+config/support-rose.m4:825: ROSE_SUPPORT_ROSE_PART_2 is expanded from...
+configure.ac:115: the top level
+configure.ac:117: warning: AC_LANG_CONFTEST: no AC_LANG_SOURCE call detected in body
+../../lib/autoconf/lang.m4:193: AC_LANG_CONFTEST is expanded from...
+../../lib/autoconf/general.m4:2601: _AC_COMPILE_IFELSE is expanded from...
+../../lib/autoconf/general.m4:2617: AC_COMPILE_IFELSE is expanded from...
+../../lib/m4sugar/m4sh.m4:639: AS_IF is expanded from...
+../../lib/autoconf/general.m4:2042: AC_CACHE_VAL is expanded from...
+../../lib/autoconf/general.m4:2063: AC_CACHE_CHECK is expanded from...
+config/ax_boost_serialization.m4:32: AX_BOOST_SERIALIZATION is expanded from...
+config/support-binary.m4:32: ROSE_SUPPORT_BINARY is expanded from...
+config/support-rose.m4:1720: ROSE_SUPPORT_ROSE_PART_4 is expanded from...
+configure.ac:117: the top level
+rm -f stamp-h1
+touch ../rose-full/rose_config.h.in
+cd . && /bin/bash ./config.status rose_config.h
+config.status: creating rose_config.h
+config.status: rose_config.h is unchanged
+  GEN     rosePublicConfig.h
+appending configuration tag "CXX" to libtool
+appending configuration tag "F77" to libtool
+[1m
++--------------------------------+
+| Configure Terminated Normally! |
++--------------------------------+
+[m
+Now type 'make core -jN' and then 'make install-core -jN' to only build essential libraries and tools (Recommended).
+Type 'make -jN' and 'make install -jN' to build and install everything (takes a very long time).
+N is the number of concurrent processes you wan to use for your build.
+Thank you for using ROSE.
