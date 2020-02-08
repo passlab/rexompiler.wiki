@@ -1,0 +1,110 @@
+# 1. Prerequisite
+
+### 1.1 OS:
+Ubuntu 18.04 LTS
+
+### 1.2 Software:
+```bash
+apt update && \
+    apt install -y \
+        apt-utils \
+        dialog \
+        software-properties-common && \
+    apt install -y openjdk-8-jdk && \
+    apt install -y \ 
+        autoconf \
+        automake \
+        autotools-dev \
+        bc \
+        binutils \
+        bison \
+        build-essential \
+        cmake \
+        cpufrequtils \
+        curl \
+        device-tree-compiler \
+        dkms \
+        doxygen \
+        flex \
+        gawk \
+        gcc-multilib \
+        gdb \
+        gfortran \
+        ghostscript \
+        git \
+        gperf \
+        graphviz \
+        libboost-all-dev \
+        libgmp-dev \
+        libhpdf-dev \
+        libmpc-dev \
+        libmpfr-dev \
+        libomp-dev \
+        libtool \
+        libxml2-dev \
+        patchutils \
+        perl-doc \
+        python3-dev \
+        sqlite \
+        texinfo \
+        unzip \
+        vim \
+        wget \
+        zip \
+        zlib1g \
+        zlib1g-dev
+```
+
+### 1.3 Environment
+
+The compilation requires that `CC` and `CXX` point to the same compiler version. For example, it won't work if `CC=gcc-5` and `CXX=g++-7`. We use the default GCC 7.4 on Ubuntu 18.04.
+
+```bash
+export CC=/usr/bin/gcc-7
+export CXX=/usr/bin/g++-7
+```
+
+Sofar OpenJDK 8 is tested. Even we remove the limit to JDK, other versions may not work as expected.
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export LD_LIBRARY_PATH=$JAVA_HOME/jre/lib/amd64/server:$LD_LIBRARY_PATH
+```
+
+Assume we prepare a folder `$HOME/Projects/rexcompiler` for the compilation and installation. You could use other proper folder as well.
+```bash
+REX_ROOT=$HOME/Projects/rexcompiler
+```
+Now we'll build `ompparser` and `rexcompiler` in order.
+
+# 2. Ompparser
+
+```bash
+cd $REX_ROOT
+git clone -b dev git@github.com:passlab/ompparser.git
+cd ompparser
+mkdir build
+cd build
+cmake -DCMAKE_INSTALL_PREFIX=../../ompparser_install ..
+make
+make install
+```
+
+# 3. REX compiler
+
+```bash
+cd $REX_ROOT
+git clone git@github.com:passlab/rexompiler.git rex_src
+mkdir rex_build
+cd rex_src
+git submodule update --init
+./build
+cd ../rex_build
+../rex_src/configure --prefix=$REX_ROOT/rex_install --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu/ --enable-languages=c,c++,fortran --disable-tests-directory --disable-tutorial-directory --disable-projects-directory --with-ompparser=$REX_ROOT/ompparser_install
+make core -j6
+make install-core
+```
+
+Please notice that GitHub supports two ways to access the code that using `https/password` and `git/SSH key`. In ths tutorial, the `git/SSH key` is used. To use the other method, all the `git` link should be replaced with the `https` link. Check [here](https://help.github.com/en/github/using-git/which-remote-url-should-i-use) for more details.
+
+
