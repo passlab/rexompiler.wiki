@@ -90,7 +90,7 @@ make
 make install
 ```
 
-# 3. REX compiler
+# 3. REX Compiler
 
 ```bash
 cd $REX_ROOT
@@ -104,6 +104,10 @@ cd ../rex_build
 make core -j6
 make install-core
 ```
+
+Now the compilation is completed and `REXCompiler` is installed in `$REX_ROOT/rex_install`.
+
+# 4. Miscellaneous
 
 Please notice that GitHub supports two ways to access the code that using `https/password` and `git/SSH key`. In ths tutorial, the `git/SSH key` is used. To use the other method, all the `git` link should be replaced with the `https` link. Check [here](https://help.github.com/en/github/using-git/which-remote-url-should-i-use) for more details.
 
