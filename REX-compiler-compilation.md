@@ -1,7 +1,7 @@
 # 1. Prerequisite
 
 ### 1.1 OS:
-Ubuntu 18.04 LTS
+Ubuntu 18.04 LTS with GNU 7.x, and Ubuntu 16.04.6 LTS with GNU 5.x both are tested 
 
 ### 1.2 Software:
 ```bash
