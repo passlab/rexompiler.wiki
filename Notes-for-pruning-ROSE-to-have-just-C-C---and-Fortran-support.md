@@ -24,4 +24,21 @@ ROSE supports several programming languages, such as PHP, Python, Java, X10, bin
 
 So those lib needs to put back to the build systems in order to generate the correct librose.so. At this stage, we want our pruning pass ROSE test and then we will move on to the next step of removing the dependencies of those binary analysis lib. Removing those lib will most likely involve code changes to at least `ROSETTA/Grammar/Node.code#L1-L200` that has lots of code for SgAsm*. 
 
+### Commits related to the pruning
+1. https://github.com/passlab/rexompiler/commit/f7c367a06a342be25aca8e635b52cbebdf534571
+1. https://github.com/passlab/rexompiler/commit/bb013f926c2a1fc1e02f28cd14106b24c2efc332
+1. https://github.com/passlab/rexompiler/commit/ac451be7a78fa3b5ae14b5535bfebc058ece029f
+1. https://github.com/passlab/rexompiler/commit/ad0b5c38c18f6c17ea46ad58b96e256303a69737
+1. https://github.com/passlab/rexompiler/commit/ecdf47dec24ab3d755387a91ae67bf550ecc7e56
+1. https://github.com/passlab/rexompiler/commit/25bd7347a2236a73f36a83da788361c7542c13ed
+1. https://github.com/passlab/rexompiler/commit/be2e65f4b31e512cc7be0b49c1f06ed14ac0f287
+1. https://github.com/passlab/rexompiler/commit/149de56063fbcc3c0083a28d57e5343f2c3dbdfa
+1. https://github.com/passlab/rexompiler/commit/6e6d4b99f63ba11bc95c475edf4299e2318c1804
+1. https://github.com/passlab/rexompiler/commit/e4561c5b621bbe6e7c6c811b737c968b53b21aaa
+1. https://github.com/passlab/rexompiler/commit/023b24aa48cde49cd72f576b1f4d73c6ec948747
+1. https://github.com/passlab/rexompiler/commit/c12eae2572af58f4524e5305c0c385f8289becf3
+1. https://github.com/passlab/rexompiler/commit/709a3a42c52f8744f2674ecb0c50c51197db59a2
+
+
+
 	
