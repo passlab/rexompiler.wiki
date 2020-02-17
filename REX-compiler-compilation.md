@@ -5,13 +5,9 @@ Ubuntu 18.04 LTS with GNU 7.x, and Ubuntu 16.04.6 LTS with GNU 5.x both are test
 
 ### 1.2 Software:
 ```bash
-apt update && \
-    apt install -y \
-        apt-utils \
-        dialog \
-        software-properties-common && \
-    apt install -y openjdk-8-jdk && \
-    apt install -y \ 
+sudo apt update && \
+sudo apt install -y openjdk-8-jdk && \
+sudo apt install -y \ 
         autoconf \
         automake \
         autotools-dev \
