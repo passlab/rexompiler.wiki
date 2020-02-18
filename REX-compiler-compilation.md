@@ -60,7 +60,7 @@ export CC=/usr/bin/gcc-7
 export CXX=/usr/bin/g++-7
 ```
 
-Sofar OpenJDK 8 is tested. Even we remove the limit to JDK, other versions may not work as expected.
+So far OpenJDK 8 is tested. Even we remove the limit to JDK, other versions may not work as expected.
 
 ```bash
 export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
@@ -102,6 +102,10 @@ make install-core
 ```
 
 Now the compilation is completed and `REXCompiler` is installed in `$REX_ROOT/rex_install`.
+```bash
+export LD_LIBRARY_PATH=$REX_ROOT/rex_install/lib:$LD_LIBRARY_PATH
+export PATH=$REX_ROOT/rex_install/bin:$PATH
+```
 
 # 4. Miscellaneous
 
