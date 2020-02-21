@@ -16,4 +16,5 @@ Step4. Each test case needs a reference output (expected output) for the testing
 For the first time, you can go to `rex_build/tests/nonsmoke/functional/CompileTests/OpenMP_tests` and use command `make rose_parallelfor.c.output` to generate the output file. Check the output file and if it is correct, copy it to `rex_src/tests/nonsmoke/functional/CompileTests/OpenMP_tests/referenceResults`.
 
 Step5. To test the specific file, e.g. parallelfor.c, in `rex_build/tests/nonsmoke/functional/CompileTests/OpenMP_tests` folder, `make rose_parallelfor.c.output.diff` command will do the test to see whether the translation of parallefor.c test file generates the expected output as specified in the `referenceResults/rose_parallelfor.c.output`. 
+
 In the build tree, `tests/nonsmoke/functional/CompileTests/OpenMP_tests` folder, `make check` will produce output and then compare each output with the reference output to do all the test cases.
