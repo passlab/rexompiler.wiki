@@ -109,12 +109,14 @@ export PATH=$REX_ROOT/rex_install/bin:$PATH
 
 # 4. Tests
 
-There are at least three locations we need to test, which are `/tests/nonsmoke/functional/CompileTests/OpenMP_tests`, `/tests/nonsmoke/functional/roseTests/ompLoweringTests`, and `/tests/nonsmoke/functional/roseTests/astInterfaceTests`. However, at this moment we only enable the tests in the first location because the rest two haven't been modified for `REXCompiler`.
+There are at least three locations we need to test, which are `/tests/nonsmoke/functional/CompileTests/OpenMP_tests`, `/tests/nonsmoke/functional/roseTests/astInterfaceTests`, and `/tests/nonsmoke/functional/roseTests/ompLoweringTests`. However, at this moment we only enable the tests in the first two locations because the last one hasn't been modified for `REXCompiler` yet.
 
 **The following tests should be passed locally before committing.**
 
 ```bash
 cd $REX_ROOT/rex_build/tests/nonsmoke/functional/CompileTests/OpenMP_tests
+make check
+cd $REX_ROOT/rex_build/tests/nonsmoke/functional/roseTests/astInterfaceTests
 make check
 ```
 
