@@ -107,8 +107,19 @@ export LD_LIBRARY_PATH=$REX_ROOT/rex_install/lib:$LD_LIBRARY_PATH
 export PATH=$REX_ROOT/rex_install/bin:$PATH
 ```
 
-# 4. Miscellaneous
+# 4. Tests
 
-Please notice that GitHub supports two ways to access the code that using `https/password` and `git/SSH key`. In ths tutorial, the `git/SSH key` is used. To use the other method, all the `git` link should be replaced with the `https` link. Check [here](https://help.github.com/en/github/using-git/which-remote-url-should-i-use) for more details.
+There are at least three locations we need to test, which are `/tests/nonsmoke/functional/CompileTests/OpenMP_tests`, `/tests/nonsmoke/functional/roseTests/ompLoweringTests`, and `/tests/nonsmoke/functional/roseTests/astInterfaceTests`. However, at this moment we only enable the tests in the first location because the rest two haven't been modified for `REXCompiler`.
+
+**The following tests should be passed locally before committing.**
+
+```bash
+cd $REX_ROOT/rex_build/tests/nonsmoke/functional/CompileTests/OpenMP_tests
+make check
+```
+
+# 5. Miscellaneous
+
+Please notice that GitHub supports two ways to access the code using `https/password` and `git/SSH key`. In this tutorial, the `git/SSH key` is used. To use the other method, all the `git` link should be replaced with the `https` link. Check [here](https://help.github.com/en/github/using-git/which-remote-url-should-i-use) for more details.
 
 
