@@ -1,7 +1,7 @@
 # 1. Prerequisite
 
 ### 1.1 OS:
-Ubuntu 18.04 LTS with GNU 7.x, and Ubuntu 16.04.6 LTS with GNU 5.x both are tested 
+Ubuntu 18.04 & 20.04 LTS with GNU 7.x, and Ubuntu 16.04.6 LTS with GNU 5.x were tested 
 
 ### 1.2 Software:
 ```bash
@@ -51,9 +51,19 @@ sudo apt install -y \
         zlib1g-dev
 ```
 
+If you are on Ubuntu 20.04, you will need to install GCC 7:
+
+```bash
+sudo apt install -y \
+        gcc-7 \
+        g++-7
+```
+
 ### 1.3 Environment
 
 The compilation requires that `CC` and `CXX` point to the same compiler version. For example, it won't work if `CC=gcc-5` and `CXX=g++-7`. We use the default GCC 7.4 on Ubuntu 18.04.
+
+Ubuntu 20.04 ships with GCC 9; however, it is not necessary that you replace it, you can install GCC 7 alongside and point `CC` and `CXX` to it.
 
 ```bash
 export CC=/usr/bin/gcc-7
@@ -72,6 +82,19 @@ Assume we prepare a folder `$HOME/Projects/rexcompiler` for the compilation and 
 REX_ROOT=$HOME/Projects/rexcompiler
 ```
 Now we'll build `ompparser` and `rexcompiler` in order.
+
+### 1.4 Ubuntu 20.04 Header Fix
+
+For some odd reason, an obscure GCC function was removed in Ubuntu 20.04. Both `ompparser` and `rexcompiler` will build without this fix, but the tests will fail. Fortunately, the fix is easy.
+
+Edit `/usr/include/x86_64-linux-gnu/bits/byteswap.h` and add this code below after the two includes:
+
+```c++
+static inline unsigned short __builtin_bswap16(unsigned short a)
+{
+    return (a<<8)|(a>>8);
+}
+```
 
 # 2. Ompparser
 
