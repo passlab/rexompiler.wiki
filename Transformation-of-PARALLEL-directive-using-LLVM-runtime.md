@@ -2,6 +2,44 @@
 
 # 2. `parallel` directive
 
+In a simple case, only `__kmpc_fork_call()` will be used to transform `parallel` directive. The function declaration is:
+
+```c
+void __kmpc_fork_call(ident_t *loc, kmp_int32 argc, kmpc_micro microtask, ...)
+```
+
+`ident_t` is the informatio of source location. It's defined in [`kmp.h`](https://github.com/llvm/llvm-project/blob/release/10.x/openmp/runtime/src/kmp.h).
+
+```c
+typedef struct ident {
+  kmp_int32 reserved_1; // for Fortran
+  kmp_int32 flags; // KMP_IDENT_xxx flags; KMP_IDENT_KMPC identifies this union member  */
+  kmp_int32 reserved_2; // for Fortran
+  kmp_int32 reserved_3; // for Fortran
+  char const *psource; /**< String describing the source location.
+                       The string is composed of semi-colon separated fields
+                       which describe the source file, the function and a pair
+                       of line numbers that delimit the construct. */
+} ident_t;
+```
+
+For now, we only need to take care two attributes `kmp_int32 flags` and `char const *psource`.
+`char const *psource` is the actual source location, such as `";parallel.c;main;7;1;;\00"`.
+To get the full debugging information including the source location above, the flag `-O0 -g` has to be used for compilation.
+Otherwise, it will always use `";unknown;unknown;0;0;;\00"` for this attribute.
+
+
+
+```c
+#pragma omp parallel
+{
+  int id = omp_get_thread_num();
+  int num_threads = omp_get_num_threads();
+  printf("Hello World from thread %d of %d!\n", id, num_threads);
+}
+```
+
+
 # 3. `shared` clause
 
 By default, any variables used in the `parallel` region but declared in advance are considered in the `shared` clause.
@@ -86,3 +124,31 @@ void outlined_function(int* j)
 ```
 
 In LLVM runtime, only the pointer to `j` is passed to the outlined function. The variable `i` will be declared inside the outlined function.
+
+# 6. `if` clause
+
+
+
+# 7. `num_threads` clause
+
+
+
+# 8. `default` clause
+
+
+
+# 9. `copyin` clause
+
+
+
+# 10. `proc_bind` clause
+
+
+
+
+# 11. `reduction` clause
+
+
+
+
+# 12. `allocate` clause
