@@ -129,7 +129,20 @@ void outlined_function(int* j)
 In LLVM runtime, only the pointer to `j` is passed to the outlined function. The variable `i` will be declared inside the outlined function.
 
 # 6. `if` clause
-If it is false, ideally, just execute the original code, not the outlined function. But the way clang does it by executing the outlined function may have some good reason. 
+If it is false, ideally, the program just executes the original code, not the outlined function. But the way clang does it by executing the outlined function have some good reason such that the same code is duplicated and double the sizes of that part. It also simplify the transformation, for example. 
+
+```
+#pragma omp parallel if (truefalse) ...
+{
+#pragma omp for
+
+#pragma omp for
+
+#pragma omp target 
+
+} 
+```
+In this case, if the if clause is evaluated to be false, we do not need to transform the two `omp for`, but still need to do the `omp target`. 
 
 
 # 7. `num_threads` clause
