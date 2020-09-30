@@ -129,7 +129,7 @@ void outlined_function(int* j)
 In LLVM runtime, only the pointer to `j` is passed to the outlined function. The variable `i` will be declared inside the outlined function.
 
 # 6. `if` clause
-
+If it is false, ideally, just execute the original code, not the outlined function. But the way clang does it by executing the outlined function may have some good reason. 
 
 
 # 7. `num_threads` clause
