@@ -28,6 +28,8 @@ For now, we only need to take care two attributes `kmp_int32 flags` and `char co
 To get the full debugging information including the source location above, the flag `-O0 -g` has to be used for compilation.
 Otherwise, it will always use `";unknown;unknown;0;0;;\00"` for this attribute.
 
+### To make more sense, it seems NULL is safe to pass to KMP runtime without problem. So if no `-O0 -g` is used, pass NULL. If those flags are used in the compiler, we pass the full and useful info such as `";parallel.c;main;7;1;;\00"`
+
 
 
 ```c
