@@ -137,7 +137,7 @@ In LLVM runtime, only the pointer to `j` is passed to the outlined function. The
 
 
 # 8. `default` clause
-
+Latest OpenMP standards allows for `default (shared|private|none)`, so default clause should be processed before the private and shared clause and the analysis of the variables used in the parallel body. 
 
 
 # 9. `copyin` clause
