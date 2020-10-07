@@ -281,6 +281,8 @@ int main(void) {
   return 0;
 }
 ```
+For reduction, the portable approach that encloses the reduction operation with atomic_start/end should be just 
+using heavy mutex lock guarding the reduction region as a critical section. Optimized approach could be let compiler to determine the reduction variable type and use architecture-specific atomic instructions/lock/intrinsics to do that. Check https://gcc.gnu.org/onlinedocs/gcc/_005f_005fatomic-Builtins.html. 
 
 
 # 12. `allocate` clause
