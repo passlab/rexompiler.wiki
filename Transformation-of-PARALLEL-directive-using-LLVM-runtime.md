@@ -129,7 +129,7 @@ void outlined_function(int* j)
 In LLVM runtime, only the pointer to `j` is passed to the outlined function. The variable `i` will be declared inside the outlined function.
 
 # 6. `if` clause
-If it is false, ideally, the program just executes the original code, not the outlined function. But the way clang does it by executing the outlined function have some good reason such that the same code is duplicated and double the sizes of that part. It also simplify the transformation, for example. 
+If it is false, ideally, the program just executes the original code, not the outlined function. But the way clang does it by executing the outlined function has some good reason such that the same code is duplicated and double the sizes of that part. It also simplifies the transformation, for example. 
 
 ```
 #pragma omp parallel if (truefalse) ...
@@ -142,20 +142,83 @@ If it is false, ideally, the program just executes the original code, not the ou
 
 } 
 ```
-In this case, if the if clause is evaluated to be false, we do not need to transform the two `omp for`, but still need to do the `omp target`. 
+In this case, if the `if` clause is evaluated to be false, we do not need to transform the two `omp for`, but still need to do the `omp target`. 
+
+Currently, we always create the outlining function. If the specified condition is true, `__kmpc_fork_call` is used. Otherwise, the outlining function is called directly.
+
+```c
+int main(void) {
+  int i=0;
+#pragma omp parallel if(i==0)
+  {
+    printf("Mutual exclusive output 1.\n");
+  }
+  return 0;
+}
+```
+
+```c
+void outlined_function_11(int* global_id, int* bound_id) {
+
+    printf("Mutual exclusive output 1.\n");
+}
+
+int main(void) {
+  int i = 0;
+
+  if (i == 0) {
+      __kmpc_fork_call(NULL, 0, outlined_function_11);
+  } else {
+      outlined_function_11(NULL, NULL);
+  };
+
+  return 0;
+}
+```
 
 
 # 7. `num_threads` clause
 
+In LLVM, to set up the number of threads, the global id of current thread, which will spawn shortly, need to be retrieved first. Then the number of threads can be set for this particular parent thread.
+
+```c
+int main(void) {
+#pragma omp parallel num_threads(3)
+  {
+    printf("Mutual exclusive output 1.\n");
+  }
+
+  return 0;
+}
+```
+
+```c
+void outlined_function_8(int* global_id, int* bound_id) {
+    printf("Mutual exclusive output 1.\n");
+}
+
+The `NULL` in the transformed code is the source location. Unless the DEBUG mode is enabled in Clang/LLVM, the actual information won't be stored. 
+
+int main(void) {
+
+    int global_id = __kmpc_global_thread_num(NULL);
+    __kmpc_push_num_threads(NULL, global_id, 3);
+    __kmpc_fork_call(NULL, 0, outlined_function_8);
+
+  return 0;
+}
+```
 
 
 # 8. `default` clause
-Latest OpenMP standards allows for `default (shared|private|none)`, so default clause should be processed before the private and shared clause and the analysis of the variables used in the parallel body. 
+
+The Latest OpenMP standard allows for `default (shared|private|none)`, so `default` clause should be processed before the `private` and `shared` clause and the analysis of the variables used in the parallel body. 
 
 
 # 9. `copyin` clause
 
-
+This clause works together with `threadprivate` directive, which has not been addressed yet. In LLVM IR, `copyin` clause doesn't invlove specific runtime function calls. Instead, it inserts a stage copying the specified variable from a global address to all the threads but the master thread.
+After this stage, the code in the function is executed as usual.
 
 # 10. `proc_bind` clause
 
@@ -164,7 +227,60 @@ Latest OpenMP standards allows for `default (shared|private|none)`, so default c
 
 # 11. `reduction` clause
 
+In LLVM, the implementaion of `reduction` clause requires a separated reduce function and data structure of lock, which involves `critical` functions.
+In ROSE, the impementation is more straight-forward. After main body of outlining function, XOMP atomic start and end function are attached to wrap the reduce operation. We can use the corresponding function in LLVM runtime instead.
 
+```c
+int main(void) {
+  int i =100, sum=100;
+  int thread_num;
+#pragma omp parallel reduction(+:sum)
+  {
+    sum += i;
+  }
+  printf("reduction: sum =%d\n", sum);
+
+  sum = 100;
+#pragma omp parallel private(sum)
+  {
+    sum += i;
+  }
+  printf("private: sum =%d\n", sum);
+
+  return 0;
+}
+```
+
+```c
+void outlined_function_9(int* global_id, int* bound_id, int* sum, int i) {
+
+    int __reduction_sum = 0;
+    __reduction_sum += i;
+
+    __kmpc_atomic_start();
+    *sum += __reduction_sum;
+    __kmpc_atomic_end();
+}
+
+void outlined_function_16(int* global_id, int* bound_id, int sum, int i) {
+
+    sum += i;
+}
+
+int main(void) {
+  int i = 100, sum = 100;
+
+  __kmpc_fork_call(NULL, 2, outlined_function_9, &sum, i);
+  printf("reduction: sum = %d\n", sum);
+
+  sum = 100;
+
+  __kmpc_fork_call(NULL, 2, outlined_function_16, sum, i);
+  printf("private: sum = %d\n", sum);
+
+  return 0;
+}
+```
 
 
 # 12. `allocate` clause
