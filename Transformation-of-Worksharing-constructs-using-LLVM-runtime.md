@@ -114,3 +114,52 @@ __kmpc_fork_call(0,1,outlined_function,0);
 ```
 
 ## 2.4. `collapse` clause
+
+To collapse the nested loop `i` and `j`, the total number of iterations is calculated by `n_total = n_i * n_j`. Then in the flattened loop, they will be recovered by division and mod operation. For a flatten iteration `t`, the original index would be `__i = t / n_i` and `__j = t % n_i`.
+
+```c
+#pragma omp parallel for num_threads(16)
+  for (i = 0; i < 6; i++)
+    for (j = 0; j < 2; j++)
+      printf("Thread ID: %d, i: %d, j: %d\n", omp_get_thread_num(), i, j);
+```
+In this example, although the number of omp threads is set to 16, only the outter loop `i` will be parallized and take 6 threads. The inner loop `j` is executed in serial. The thread id would be 0-5.
+
+```c
+#pragma omp parallel for num_threads(16) collapse(2)
+  for (i = 0; i < 6; i++)
+    for (j = 0; j < 2; j++)
+      printf("Thread ID: %d, i: %d, j: %d\n", omp_get_thread_num(), i, j);
+```
+
+With `collapse` clause, the nested loop is flattened to a single loop with 12 iterations. Then they can be executed in parallel so that the thread id would be 0-11.
+
+Then the code using `collapse` clause can be transformed as follows.
+
+```c
+static void outlined_function(int *__global_tid,int *__bound_tid,void *__out_argv) {
+  int *__final_total_iters = 12;
+  int *__i_interval = 6;
+  int _p_i;
+  int _p_j;
+  int p_index_;
+  int p_lower_ = 0;
+  int p_upper_ = *__final_total_iters - 1;
+  int __last_iter = 0;
+  int __p_stride = 1;
+
+  __kmpc_for_static_init_4(0, *__global_tid, 34, &__last_iter, &p_lower_, &p_upper_, &__p_stride, 1, 1);
+  if (p_upper_ > *__final_total_iters - 1) p_upper_ = *__final_total_iters - 1;
+  for (p_index_ = p_lower_; p_index_ <= p_upper_; p_index_ += 1) {
+    _p_i = p_index_ / 6; // recover the original index i
+    _p_j = p_index_ % 6; // recover the original index j
+    printf("Thread ID: %d, i: %d, j: %d\n",(omp_get_thread_num()),_p_i,_p_j);
+  }
+  __kmpc_for_static_fini(0, *__global_tid);
+}
+
+__kmpc_push_num_threads(0,(__kmpc_global_thread_num(0)),16); // set up 16 omp threads
+__kmpc_fork_call(0,1,outlined_function,&__out_argv);
+```
+
+Other than handling the index, `collapse` clause does not bring much difference to the transformation.
