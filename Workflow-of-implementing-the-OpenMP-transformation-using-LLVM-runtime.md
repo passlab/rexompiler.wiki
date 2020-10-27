@@ -59,14 +59,52 @@ For example, there is only one LLVM runtime function in this case: `__kmpc_fork_
 
 After finding out what LLVM runtime functions are required, we need to check their official documents or google anything not listed in the documents.
 A very useful official reference is [here](https://openmp.llvm.org/Reference.pdf). Although, it hasn't been updated since 2015. Some information may not be correct.
-For the latest information, we can check LLVM's official repository on GitHub [here](https://github.com/llvm/llvm-project/tree/release/10.x). Since we are using Clang/LLVM 10.x, please check the `release/10.x` branch. The OpenMP related code is mostly located at `llvm-project/openmp`.
 
-For instace, the definition of `__kmpc_fork_call` is in the file [`llvm-project/openmp/runtime/src/kmp_csupport.cpp`](https://github.com/llvm/llvm-project/blob/release/10.x/openmp/runtime/src/kmp_csupport.cpp).
+For the latest information, we can check LLVM's official repository on GitHub [here](https://github.com/llvm/llvm-project/tree/release/10.x). Since we are using Clang/LLVM 10.x, please check the `release/10.x` branch. The OpenMP related code is mostly located at `llvm-project/openmp`.
+For instance, the definition of `__kmpc_fork_call` is in the file [`llvm-project/openmp/runtime/src/kmp_csupport.cpp`](https://github.com/llvm/llvm-project/blob/release/10.x/openmp/runtime/src/kmp_csupport.cpp).
 
 # Write the manually transformed code
 
+By checking LLVM IR and the definition of `__kmpc_fork_call`, we know the function has three parameters: source location, number of outlined function parameters, and the outlined function.
+In our example, there's no variables in the parallel region but a printing. Therefore, we don't need any parameters in the outlined function. The information of source location is optional. Therefore, we can write the following manually transformed code `llvm_parallel.c`.
+
+```c
+#include <stdio.h>
+
+void outlined_function(int* global_id, int* bound_id) {
+    printf("Test.\n");
+}
+
+int main(void) {
+
+  __kmpc_fork_call(NULL, 0, outlined_function);
+
+  return 0;
+}
+```
+
+In this case, `int* global_id` and `int* bound_id` are two parameters required by LLVM for outlined functions. We can get this information from the reference and source code.
 
 # Test the manually transformed code
+
+First we compile and run the original code using GCC or Clang to check the output.
+
+```bash
+clang -fopenmp parallel.c -o original.out
+./original.out
+```
+We have to enable the flag `-fopenmp` to compile the OpenMP code.
+
+Then we compile the manually transformed code. Assume the LLVM OpenMP runtime `libomp.so` is installed at `~/Projects/llvm_install/lib`.
+
+```bash
+clang ~/Projects/llvm_install/lib/libomp.so llvm_parallel.c -o llvm.out
+./llvm.out
+```
+
+Since we have transformed the OpenMP code, no flag is required.
+For this simple example, we didn't write a header file to declare `__kmpc_fork_call`. Clang will throw a warning but still compile the code correctly. However, in the actual development, we need to declare all the data sturcture and LLVM runtime functions in a header file, which is included by the transformed code.
+In REX compiler, this particular header file `rex_kmp.h` can be checked [here](https://github.com/passlab/rexompiler/blob/master/src/midend/programTransformation/ompLowering/rex_kmp.h).
 
 
 # Implement the transformation in REX
