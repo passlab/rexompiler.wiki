@@ -95,17 +95,17 @@ clang -fopenmp parallel.c -o original.out
 ```
 We have to enable the flag `-fopenmp` to compile the OpenMP code.
 
-Then we compile the manually transformed code. Assume the LLVM OpenMP runtime `libomp.so` is installed at `~/Projects/llvm_install/lib`.
+Then we compile the manually transformed code using Clang or GCC. Assume the LLVM OpenMP runtime `libomp.so` is installed at `~/Projects/llvm_install/lib`.
 
 ```bash
-clang ~/Projects/llvm_install/lib/libomp.so llvm_parallel.c -o llvm.out
+clang llvm_parallel.c ~/Projects/llvm_install/lib/libomp.so -o llvm.out
 ./llvm.out
 ```
 
 Since we have transformed the OpenMP code, no flag is required.
 By comparing two outputs, we can know whether the transformed code is working.
 
-For this simple example, we didn't write a header file to declare `__kmpc_fork_call`. Clang will throw a warning but still compile the code correctly. However, in the actual development, we need to declare all the data structures and LLVM runtime functions in a header file included by the transformed code.
+For this simple example, we didn't write a header file to declare `__kmpc_fork_call`. Clang will throw a warning but still compile the code correctly. However, we need to declare all the data structures and LLVM runtime functions in a header file included by the transformed code in the actual development.
 In REX compiler, this particular header file `rex_kmp.h` can be checked [here](https://github.com/passlab/rexompiler/blob/master/src/midend/programTransformation/ompLowering/rex_kmp.h).
 
 
@@ -133,19 +133,19 @@ SgExprStatement * s1 = buildFunctionCallStmt("__kmpc_fork_call", buildVoidType()
 ...
 ```
 
-Please note that in the code above, we only created a statement of the function call but did not actually insert the statement to the final result. There are multiple ways to insert a statement in ROSE and set up its relationship with other nodes in the context. We must carefully read the original code and under the context, then choose the correct method to insert the statement.
+Please note that we only created a statement of the function call in the code above but did not actually insert the statement to the final code. There are multiple ways to insert a statement in ROSE and set up its relationship with other nodes in the context. We must carefully read the original code and under the context, then choose the correct method to insert the statement.
 
 Please check the commit [here](https://github.com/passlab/rexompiler/commit/ba917743fae4d60f587d828f849083b53b696a5d) for more details to implement the `parallel` directive. Again, DO NOT simply use the same method to insert a node as in this commit. 
 
 
 
-# 7. Test the automatically transformed code
+# 7. Test the code transformed by REX
 
 After updating the source code of transformation, we need to rebuild the REX compiler. Normally, it doesn't require starting from scratch unless you encounter any weird issues that can't be resolved.
 
 ```bash
 rose-compiler -rose:openmp:lowering -rose:skipfinalCompileStep parallel.c
-clang ~/Projects/llvm_install/lib/libomp.so rose_parallel.c -o rex.out
+clang rose_parallel.c ~/Projects/llvm_install/lib/libomp.so -o rex.out
 ./rex.out
 ``` 
 
