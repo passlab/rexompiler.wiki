@@ -79,7 +79,7 @@ Assume we prepare a folder `$HOME/Projects/rexcompiler` for the compilation and 
 REX_ROOT=$HOME/Projects/rexcompiler
 ```
 
-### EDG and ompparser
+### 1.4 EDG and ompparser
 EDG and ompparser are part of REX compiler as git submodules. Thus no separate installation are needed. 
 
 # 2. REX Compiler
