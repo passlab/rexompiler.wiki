@@ -78,22 +78,11 @@ Assume we prepare a folder `$HOME/Projects/rexcompiler` for the compilation and 
 ```bash
 REX_ROOT=$HOME/Projects/rexcompiler
 ```
-Now we'll build `ompparser` and `rexcompiler` in order.
 
-# 2. Ompparser
+### EDG and ompparser
+EDG and ompparser are part of REX compiler as git submodules. Thus no separate installation are needed. 
 
-```bash
-cd $REX_ROOT
-git clone -b dev git@github.com:passlab/ompparser.git
-cd ompparser
-mkdir build
-cd build
-cmake -DCMAKE_INSTALL_PREFIX=../../ompparser_install ..
-make
-make install
-```
-
-# 3. REX Compiler
+# 2. REX Compiler
 
 ```bash
 cd $REX_ROOT
@@ -103,7 +92,7 @@ cd rex_src
 git submodule update --init
 ./build
 cd ../rex_build
-../rex_src/configure --prefix=$REX_ROOT/rex_install --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu/ --enable-languages=c,c++,fortran --disable-tests-directory --disable-tutorial-directory --with-ompparser=$REX_ROOT/ompparser_install
+../rex_src/configure --prefix=$REX_ROOT/rex_install --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu/ --enable-languages=c,c++,fortran --disable-tests-directory --disable-tutorial-directory
 make core -j6
 make install-core
 ```
@@ -114,7 +103,7 @@ export LD_LIBRARY_PATH=$REX_ROOT/rex_install/lib:$LD_LIBRARY_PATH
 export PATH=$REX_ROOT/rex_install/bin:$PATH
 ```
 
-# 4. Tests
+# 3. Tests
 
 There are at least three locations we need to test, which are `/tests/nonsmoke/functional/CompileTests/OpenMP_tests`, `/tests/nonsmoke/functional/roseTests/astInterfaceTests`, and `/tests/nonsmoke/functional/roseTests/ompLoweringTests`. However, at this moment we only enable the tests in the first two locations because the last one hasn't been modified for `REXCompiler` yet.
 
@@ -127,7 +116,7 @@ cd $REX_ROOT/rex_build/tests/nonsmoke/functional/roseTests/astInterfaceTests
 make check
 ```
 
-# 5. Miscellaneous
+# 4. Miscellaneous
 
 Please notice that GitHub supports two ways to access the code using `https/password` and `git/SSH key`. In this tutorial, the `git/SSH key` is used. To use the other method, all the `git` link should be replaced with the `https` link. Check [here](https://help.github.com/en/github/using-git/which-remote-url-should-i-use) for more details.
 
