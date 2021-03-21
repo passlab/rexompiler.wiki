@@ -86,7 +86,7 @@ EDG and ompparser are part of REX compiler as git submodules. Thus no separate i
 
 ```bash
 cd $REX_ROOT
-git clone git@github.com:passlab/rexompiler.git rex_src
+git clone -b dev git@github.com:passlab/rexompiler.git rex_src
 mkdir rex_build
 cd rex_src
 git submodule update --init
