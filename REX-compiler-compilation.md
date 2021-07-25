@@ -1,7 +1,7 @@
 # 1. Prerequisite
 
 ### 1.1 OS:
-Ubuntu 20.04 LTS with GNU 9.x and 7.x, Ubuntu 18.04 LTS with GNU 7.x, and Ubuntu 16.04.6 LTS with GNU 5.x were all tested 
+Ubuntu 20.04 LTS with GCC 9.x, and Ubuntu 18.04 LTS with GCC 7.x were all tested. GCC 10.x or later are not supported.
 
 ### 1.2 Software:
 ```bash
@@ -74,13 +74,13 @@ export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 export LD_LIBRARY_PATH=$JAVA_HOME/jre/lib/amd64/server:$LD_LIBRARY_PATH
 ```
 
-Assume we prepare a folder `$HOME/Projects/rexcompiler` for the compilation and installation. You could use other proper folder as well.
+Assume we prepare a folder `$HOME/Projects/rexcompiler` for the compilation and installation. You could use other proper folders as well.
 ```bash
 REX_ROOT=$HOME/Projects/rexcompiler
 ```
 
 ### 1.4 EDG and ompparser
-EDG and ompparser are part of REX compiler as git submodules. Thus no separate installation are needed. 
+EDG and ompparser are part of REX compiler as git submodules. Thus no separate installations are needed. 
 
 # 2. REX Compiler
 
@@ -95,6 +95,12 @@ cd ../rex_build
 ../rex_src/configure --prefix=$REX_ROOT/rex_install --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu/ --enable-languages=c,c++,fortran --disable-tests-directory --disable-tutorial-directory
 make core -j6
 make install-core
+```
+
+Optionally, we can enable CUDA language support by using the following configuration instead:
+```bash
+# assume CUDA toolkit is installed under /usr/local/cuda
+./rex_src/configure --prefix=$REX_ROOT/rex_install --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu/ --enable-languages=c,c++,cuda,fortran --with-cuda-inc=/usr/local/cuda/include --disable-tests-directory --disable-tutorial-directory
 ```
 
 Now the compilation is completed and `REXCompiler` is installed in `$REX_ROOT/rex_install`.
@@ -118,6 +124,6 @@ make check
 
 # 4. Miscellaneous
 
-Please notice that GitHub supports two ways to access the code using `https/password` and `git/SSH key`. In this tutorial, the `git/SSH key` is used. To use the other method, all the `git` link should be replaced with the `https` link. Check [here](https://help.github.com/en/github/using-git/which-remote-url-should-i-use) for more details.
+Please notice that GitHub supports two ways to access the code using `https/password` and `git/SSH key`. In this tutorial, the `git/SSH key` is used. To use the other method, all the `git` links should be replaced with the `https` link. Check [here](https://help.github.com/en/github/using-git/which-remote-url-should-i-use) for more details.
 
 
