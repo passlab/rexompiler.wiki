@@ -2,7 +2,7 @@
 
 ```bash
 cd $REX_ROOT
-git clone -b dev git@github.com:passlab/rexompiler.git rex_src
+git clone -b upir git@github.com:passlab/rexompiler.git rex_src
 mkdir rex_build
 cd rex_src
 git submodule update --init
