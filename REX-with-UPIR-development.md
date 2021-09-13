@@ -1,4 +1,93 @@
-# Build
+# 1. Prerequisite
+
+### 1.1 OS:
+Ubuntu 20.04 LTS with GCC 9.x.
+
+### 1.2 Software:
+```bash
+sudo apt update && \
+sudo apt install -y openjdk-8-jdk && \
+sudo apt install -y \
+        antlr4 \
+        autoconf \
+        automake \
+        autotools-dev \
+        bc \
+        binutils \
+        bison \
+        build-essential \
+        cmake \
+        cpufrequtils \
+        curl \
+        device-tree-compiler \
+        dkms \
+        doxygen \
+        flex \
+        gawk \
+        gdb \
+        gfortran \
+        ghostscript \
+        git \
+        gperf \
+        graphviz \
+        libantlr4-runtime-dev \
+        libboost-all-dev \
+        libgmp-dev \
+        libhpdf-dev \
+        libmpc-dev \
+        libmpfr-dev \
+        libomp-dev \
+        libtool \
+        libxml2-dev \
+        patchutils \
+        perl-doc \
+        python3-dev \
+        sqlite \
+        texinfo \
+        unzip \
+        vim \
+        wget \
+        zip \
+        zlib1g \
+        zlib1g-dev
+```
+
+### 1.3 Environment
+
+The compilation requires that `CC` and `CXX` point to the same compiler version. For example, it won't work if `CC=gcc-5` and `CXX=g++-7`. On each of our systems, we used the shipped compiler.
+
+```bash
+export CC=/usr/bin/gcc
+export CXX=/usr/bin/g++
+```
+
+However, if you wish to use another version, or find it necessary to do so, you can repeat the steps above:
+
+```bash
+export CC=/usr/bin/gcc-7
+export CXX=/usr/bin/g++-7
+```
+
+So far OpenJDK 8 is tested. Even we remove the limit to JDK, other versions may not work as expected.
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export LD_LIBRARY_PATH=$JAVA_HOME/jre/lib/amd64/server:$LD_LIBRARY_PATH
+```
+
+Alternatively, to set up OpenJDK on the ARM platform:
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-arm64
+export LD_LIBRARY_PATH=$JAVA_HOME/jre/lib/aarch64/server:$LD_LIBRARY_PATH
+```
+
+Assume we prepare a folder `$HOME/Projects/rexdev` for the compilation and installation. You could use other proper folders as well.
+```bash
+export REX_ROOT=$HOME/Projects/rexdev
+```
+
+# 2. Build
 
 ```bash
 cd $REX_ROOT
