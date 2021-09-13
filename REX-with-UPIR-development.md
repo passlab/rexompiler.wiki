@@ -75,13 +75,6 @@ export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 export LD_LIBRARY_PATH=$JAVA_HOME/jre/lib/amd64/server:$LD_LIBRARY_PATH
 ```
 
-Alternatively, to set up OpenJDK on the ARM platform:
-
-```bash
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-arm64
-export LD_LIBRARY_PATH=$JAVA_HOME/jre/lib/aarch64/server:$LD_LIBRARY_PATH
-```
-
 Assume we prepare a folder `$HOME/Projects/rexdev` for the compilation and installation. You could use other proper folders as well.
 ```bash
 export REX_ROOT=$HOME/Projects/rexdev
