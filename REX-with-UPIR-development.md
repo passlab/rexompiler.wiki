@@ -24,6 +24,7 @@ sudo apt install -y \
         doxygen \
         flex \
         gawk \
+        gcc-multilib \
         gdb \
         gfortran \
         ghostscript \
@@ -50,6 +51,8 @@ sudo apt install -y \
         zip \
         zlib1g \
         zlib1g-dev
+
+sudo apt install libelf-dev libffi-dev ninja-build
 ```
 
 ### 1.3 Environment
