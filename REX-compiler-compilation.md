@@ -100,7 +100,7 @@ make install-core
 Optionally, we can enable CUDA language support by using the following configuration instead:
 ```bash
 # assume CUDA toolkit is installed under /usr/local/cuda
-./rex_src/configure --prefix=$REX_ROOT/rex_install --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu/ --enable-languages=c,c++,cuda,fortran --with-cuda-inc=/usr/local/cuda/include --disable-tests-directory --disable-tutorial-directory
+../rex_src/configure --prefix=$REX_ROOT/rex_install --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu/ --enable-languages=c,c++,cuda,fortran --with-cuda-inc=/usr/local/cuda/include --disable-tests-directory --disable-tutorial-directory
 ```
 
 Now the compilation is completed and `REXCompiler` is installed in `$REX_ROOT/rex_install`.
