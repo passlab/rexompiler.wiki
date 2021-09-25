@@ -24,7 +24,6 @@ sudo apt install -y \
         doxygen \
         flex \
         gawk \
-        gcc-multilib \
         gdb \
         gfortran \
         ghostscript \
@@ -52,7 +51,7 @@ sudo apt install -y \
         zlib1g \
         zlib1g-dev
 
-sudo apt install libelf-dev libffi-dev ninja-build
+sudo apt install gcc-multilib libelf-dev libffi-dev ninja-build
 ```
 
 ### 1.3 Environment
@@ -85,7 +84,7 @@ export REX_ROOT=$HOME/Projects/rexdev
 
 # 2. Build
 
-## 2.1 Using Autotools
+## 2.1 Using Autotools (Recommended)
 
 ```
 cd $REX_ROOT
@@ -101,6 +100,8 @@ make install-core
 ```
 
 ## 2.2 Using CMake
+
+CMake support in the REX compiler still has some issues. For example, CUDA cannot be enabled correctly. Tests for interfaces are not implemented.
 
 ```bash
 cd $REX_ROOT
