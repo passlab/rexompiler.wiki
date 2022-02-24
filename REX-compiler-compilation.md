@@ -1,3 +1,10 @@
+# NOTICE
+
+**Because we are implementing the OpenMP/OpenACC support based on UPIR, this tutorial does not work correctly anymore.**
+**Please check the updated guide [here](https://github.com/passlab/rexompiler/wiki/REX-with-UPIR-development) instead.**
+**This tutorial is only kept for record.**
+
+
 # 1. Prerequisite
 
 ### 1.1 OS:
