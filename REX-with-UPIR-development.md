@@ -1,7 +1,7 @@
 # 1. Prerequisite
 
 ### 1.1 OS:
-Ubuntu 20.04 LTS with GCC 9.x.
+Ubuntu 20.04 LTS with GCC 9.x is tested. Ubuntu 18.04 or older is not supported. GCC 10.x or later is not supported.
 
 ### 1.2 Software:
 ```bash
@@ -88,7 +88,7 @@ export REX_ROOT=$HOME/Projects/rexdev
 
 ```
 cd $REX_ROOT
-git clone -b upir git@github.com:passlab/rexompiler.git rex_src
+git clone -b dev git@github.com:passlab/rexompiler.git rex_src
 mkdir rex_build
 cd rex_src
 git submodule update --init
@@ -114,3 +114,34 @@ cmake -Denable-c=ON -Denable-fortran=ON -DCMAKE_INSTALL_PREFIX=../rex_install ..
 cmake --build . -j6
 make install
 ```
+
+# 3. Usage
+
+Now the compilation is completed and the REX Compiler is installed in `$REX_ROOT/rex_install`.
+```bash
+export LD_LIBRARY_PATH=$REX_ROOT/rex_install/lib:$LD_LIBRARY_PATH
+export PATH=$REX_ROOT/rex_install/bin:$PATH
+```
+
+To generate the lowered source code of an OpenMP/OpenACC program `foo.c`:
+```bash
+rose-compiler -rose:openmp:lowering -rose:skipfinalCompileStep foo.c
+```
+Then we can use any C/C++ compiler to build the new source code and link it with LLVM OpenMP runtime.
+
+# 4. Tests
+
+There are at least three locations we need to test, which are `/tests/nonsmoke/functional/CompileTests/OpenMP_tests`, `/tests/nonsmoke/functional/roseTests/astInterfaceTests`, and `/tests/nonsmoke/functional/roseTests/ompLoweringTests`. However, at this moment we only enable the tests in the first two locations because the last one hasn't been modified for `REXCompiler` yet.
+
+**The following tests should be passed locally before committing.**
+
+```bash
+cd $REX_ROOT/rex_build/tests/nonsmoke/functional/CompileTests/OpenMP_tests
+make check
+cd $REX_ROOT/rex_build/tests/nonsmoke/functional/roseTests/astInterfaceTests
+make check
+```
+
+# 5. Miscellaneous
+
+Please notice that GitHub supports two ways to access the code using `https/password` and `git/SSH key`. In this tutorial, the `git/SSH key` is used. To use the other method, all the `git` links should be replaced with the `https` link. Check [here](https://help.github.com/en/github/using-git/which-remote-url-should-i-use) for more details.
