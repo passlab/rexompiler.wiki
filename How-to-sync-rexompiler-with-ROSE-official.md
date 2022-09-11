@@ -116,7 +116,9 @@ second commit modify the files that are conflict and need to be resolved.
 
 4. At this point, all the files that should be deleted directly are removed. We will do the manual merge in this step by fixing those conflict that cannot be solved by git merge. The tool used is CLion git interface that allows to resolve each conflicted files one by one. For each hunk in the conflict file, It allows you to select which change to use or edit by yourself. This is the most time-consuming step
 
-5. Build the new merged repo and fix error one by one. 
+5. Build the new merged repo and fix error one by one. This involve running `build`, `configure` and `make` to build the merge source tree. During this long process, some files might be directly deleted or recovered. 
+
+The above five steps involved  for about 20 commits starting from https://github.com/passlab/rexompiler/commit/8c1713f846266f45e8f6a3dab434782771e6479e
 
 ## Sync Logs: 
 2021, October 28: https://github.com/passlab/rexompiler/commit/c63cdfe79ab762c1b8a2ac572fba404bc4df843f
