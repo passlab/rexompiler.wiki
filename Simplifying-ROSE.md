@@ -11,4 +11,4 @@ removing code
 
 
 #### NOTES
-1. SgProject::SgProject is defined in ROSETTA in [src/ROSETTA/src/support.C]() and [src/ROSETTA/Grammar/Support.code]()
+1. SgProject::SgProject is defined in ROSETTA in src/ROSETTA/src/support.C and src/ROSETTA/Grammar/Support.code
