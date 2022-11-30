@@ -8,3 +8,7 @@ removing code
 * sqlit database support
 * Plugin support
 * Which libraries of boost are needed, can we replace it with standard C/C++
+
+
+#### NOTES
+1. SgProject::SgProject is defined in ROSETTA in [src/ROSETTA/src/support.C]() and [src/ROSETTA/Grammar/Support.code]()
