@@ -36,4 +36,17 @@ main(), in src/rose-compiler.C
                                                       |-> edg_main(), in src/frontend/CxxFrontend/EDG/edgRose/edgRose.C
 
 ```
+AstPostProcessing() does all kinds of fixup
+```
+AstPostProcessing(), in src/frontend/SageIII/astPostProcessing/astPostProcessing.C
+   |-> postProcessingSupport() which does all the fixup. 
 
+```
+`SgFile::secondaryPassOverSourceFile()` pass collects extra information about the source file that may not have
+ been available from previous tools that operated on the file, e.g. comments, directives, etc. 
+```
+SgFile::secondaryPassOverSourceFile()
+    |->attachPreprocessingInfo(), in src/frontend/SageIII/attachPreprocessingInfo.C, ..., processOpenMP() in src/frontend/SageIII/ompAstConstruction.cpp
+
+
+```
