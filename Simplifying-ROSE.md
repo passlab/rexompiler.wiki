@@ -19,16 +19,18 @@ src/rose-compiler.C can be considered the entry with main function
 main() --> frontend() or new SgProject() 
              -->src/roseSupport/utility_functions.C --> new SgProject()
 ```
-new SgProject() will initialize and then call SgProject::parse() which is in src/frontend/SagIII/sage_support/sage_support.C file. This file contains most of the driver function to call `Frontends` that are organized in a mess. See below call graph:
+new SgProject() will initialize and then call SgProject::parse() which is in src/frontend/SagIII/sage_support/sage_support.C file. This file contains most of the driver function to call `Frontends` that are organized in a mess. See below call graph and the names they use:
 
 ```
-SgProject::parse() --> SgProject::RunFrontend(), AstPostProcessing(), and SgFile::secondaryPassOverSourceFile()
-                             |--> Rose::Frontend::Run()
-                                         |-->Rose::Frontend::RunSerial()
-                                                |--> SgFile::runFrontend()
-                                                         |-->SgFile::callFrontEnd()
-                                                                 |--> SgSourceFile::buildAST()
-                                                                          |-->SgSourceFile::build_C_and_Cxx_AST() --> edg_main()
+SgProject::parse() 
+    |--> SgProject::RunFrontend(), AstPostProcessing(), and SgFile::secondaryPassOverSourceFile()
+            |--> Rose::Frontend::Run()
+                    |-->Rose::Frontend::RunSerial()
+                            |--> SgFile::runFrontend()
+                                     |-->SgFile::callFrontEnd()
+                                             |--> SgSourceFile::buildAST()
+                                                    |-->SgSourceFile::build_C_and_Cxx_AST() 
+                                                            |--> edg_main()
 
 ```
 
