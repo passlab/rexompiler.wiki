@@ -8,6 +8,7 @@ removing code
 * sqlit database support
 * Plugin support
 * Which libraries of boost are needed, can we replace it with standard C/C++
+* How preprocessing and compilation is handled. It seems that the whole source code C/C++ is preprocessed and then compiled into Sage AST, and then info for comments/preprocessing macro/include file are recollected and attached to the AST node as attribute. Needs to confirm this. 
 
 
 #### NOTES
