@@ -4,7 +4,7 @@ It is now very complicated for the purpose of just an OpenMP C/C++/Fortran compi
 removing code
 * ROSE_INITIALIZATION
 * Sawyer messaging and Diagnosis related, do we really need this complicated mechanisms?
-* AST::IO for load and merge AST from ast files. 
+* AST::IO for load and merge AST from ast files? AST serialization, AST memory pool?
 * sqlit database support
 * Plugin support
 * Which libraries of boost are needed, can we replace it with standard C/C++
