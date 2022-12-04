@@ -4,7 +4,8 @@ It is now very complicated for the purpose of just an OpenMP C/C++/Fortran compi
 removing code
 * ROSE_INITIALIZATION
 * Sawyer messaging and Diagnosis related, do we really need this complicated mechanisms?
-* AST::IO for load and merge AST from ast files? AST serialization, AST memory pool?
+* AST::IO for load and merge AST from ast files? AST serialization, AST memory pool?. There are several places for AST IO, SageIII/astFileIo, Rose/AST/io, ROSETTA/Grammar/grammarAST_FileIoHeader.code and ROSETTA/Grammar/grammarAST_FileIoSource.code, and ./ROSETTA/src/buildAstFileIO.C (generate statements for creating memory pool for each AST node?), frontend/SageIII/astFromString
+* src/roseSupport/Combinatorics.h/C, they only provide hasher function that are used by src/Rose/SourceLocation.C for file name hashing, but not sure whether this is useful or what is the purpose of this. Combinatorics uses libcrypt.so. So if we remove these two files, we should be able to remove the libcrypt dependency from ROSE as well.  
 * sqlit database support
 * Plugin support
 * Which libraries of boost are needed, can we replace it with standard C/C++
