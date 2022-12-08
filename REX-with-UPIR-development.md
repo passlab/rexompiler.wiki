@@ -145,3 +145,7 @@ make check
 # 5. Miscellaneous
 
 Please notice that GitHub supports two ways to access the code using `https/password` and `git/SSH key`. In this tutorial, the `git/SSH key` is used. To use the other method, all the `git` links should be replaced with the `https` link. Check [here](https://help.github.com/en/github/using-git/which-remote-url-should-i-use) for more details.
+
+# 6. Build and test with coverage analysis
+
+ROSE provides building with coverage analysis using `lcov`. To build with coverage, add `--enable-lcov` to the `configure` script, which add `-fprofile-arcs -ftest-coverage` and `-lgcov` to CFLAGS/CXXFLAGS/LDFLAGS for gcc/g++. Then perform normal make, and test (core, OpenMP_tests and astInterfaceTest). Testing execution will cause coverage data to be produced in the .libs folder of source code folders. Then in the toplevel build folder, launch `make lcov`; and `make lcov_genhtml` which will produce the coverage summary HTML file in `lcov_output` folder. 
