@@ -15,6 +15,8 @@ Ubuntu 20.04 LTS with GCC 9.x, and Ubuntu 18.04 LTS with GCC 7.x were all tested
 sudo apt update && \
 sudo apt install -y openjdk-8-jdk && \
 sudo apt install -y \
+        antlr4 \
+        libantlr4-runtime-dev \
         autoconf \
         automake \
         autotools-dev \
