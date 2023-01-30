@@ -1,7 +1,7 @@
 # 1. Prerequisite
 
 ### 1.1 OS:
-Ubuntu 20.04 LTS with GCC 9.x is tested. Ubuntu 18.04 or older is not supported. GCC 10.x or later is not supported.
+Ubuntu 22.04/20.04 LTS with GCC 9.x is tested. Ubuntu 18.04 or older is not supported. GCC 10.x or later is not supported.
 
 ### 1.2 Software:
 ```bash
