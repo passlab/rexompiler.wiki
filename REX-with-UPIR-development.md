@@ -110,7 +110,7 @@ mkdir rex_build
 cd rex_src
 git submodule update --init
 cd ../rex_build
-cmake -Denable-c=ON -Denable-fortran=ON -DCMAKE_INSTALL_PREFIX=../rex_install ../rex_src
+CC=gcc-9 CXX=g++-9 FC=gfortran-9 cmake -Denable-c=ON -Denable-fortran=ON -DCMAKE_INSTALL_PREFIX=../rex_install ../rex_src
 cmake --build . -j6
 make install
 ```
