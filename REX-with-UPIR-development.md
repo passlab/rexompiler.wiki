@@ -82,6 +82,20 @@ Assume we prepare a folder `$HOME/Projects/rexdev` for the compilation and insta
 export REX_ROOT=$HOME/Projects/rexdev
 ```
 
+#### Enabling stacktrace for ASSERT_* and ROSE_ASSERT that are failed and for ROSE_ABORT. 
+Printing stacktrace at known failed location is convenient for debugging purpose since we 
+do not need to use a debugger to see the stacktrace. We implemented this feature using boost 
+stacktrace in mlog.C file. But it must be enabled in the configure/building of the whole source tree. 
+To enable it, set CFLAGS/CXXFLAGS/LDFLAGS for configure or export them, e.g.
+    
+```bash
+       export CXXFLAGS="-DBOOST_STACKTRACE_LINK -DREX_STACKTRACE_ABORT_BOOST"
+       export CFLAGS="-DBOOST_STACKTRACE_LINK -DREX_STACKTRACE_ABORT_BOOST"
+       export LDFLAGS="-lboost_stacktrace_backtrace"
+```
+Those compiler and linker lags can be passed to --with-DEBUG, -with-C_DEBUG, or -with-CXX_DEBUG of 
+the configure, but setting directly via CFLAGS/CXXFLAGS/LDFLAGS seems to be easier to use.
+
 # 2. Build
 
 ## 2.1 Using Autotools (Recommended)
