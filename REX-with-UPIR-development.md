@@ -89,8 +89,8 @@ stacktrace in mlog.C file. But it must be enabled in the configure/building of t
 To enable it, set CFLAGS/CXXFLAGS/LDFLAGS for configure or export them, e.g.
     
 ```bash
-       export CXXFLAGS="-DBOOST_STACKTRACE_LINK -DREX_STACKTRACE_ABORT_BOOST"
-       export CFLAGS="-DBOOST_STACKTRACE_LINK -DREX_STACKTRACE_ABORT_BOOST"
+       export CXXFLAGS="-g -DBOOST_STACKTRACE_LINK -DREX_STACKTRACE_ABORT_BOOST"
+       export CFLAGS="-g -DBOOST_STACKTRACE_LINK -DREX_STACKTRACE_ABORT_BOOST"
        export LDFLAGS="-lboost_stacktrace_backtrace"
 ```
 Those compiler and linker lags can be passed to --with-DEBUG, -with-C_DEBUG, or -with-CXX_DEBUG of 
