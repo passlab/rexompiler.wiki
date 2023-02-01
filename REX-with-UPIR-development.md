@@ -94,7 +94,8 @@ To enable it, set CFLAGS/CXXFLAGS/LDFLAGS for configure or export them, e.g.
        export LDFLAGS="-lboost_stacktrace_backtrace"
 ```
 Those compiler and linker lags can be passed to --with-DEBUG, -with-C_DEBUG, or -with-CXX_DEBUG of 
-the configure, but setting directly via CFLAGS/CXXFLAGS/LDFLAGS seems to be easier to use.
+the configure, but setting directly via CFLAGS/CXXFLAGS/LDFLAGS seems to be easier to use. **This is only tested
+on Ubuntu 22.04 with gcc-9/g++-9/gfortran-9 and system-installed boost** 
 
 # 2. Build
 
